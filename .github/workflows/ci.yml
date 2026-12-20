@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install core test dependencies
+        run: pip install numpy>=1.26.0 pypdf>=4.0.0
+      - name: Syntax check
+        run: python -m py_compile rag_engine.py tools.py agent.py eval_tests.py tests/test_offline.py
+      - name: Run offline unit tests
+        run: python -m unittest discover -s tests -v

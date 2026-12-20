@@ -1,5 +1,11 @@
 .env
+.env.*
+!.env.example
 __pycache__/
 *.pyc
 venv/
+.venv/
+.rag_cache/
 test_results.json
+support_tickets.jsonl
+.DS_Store
