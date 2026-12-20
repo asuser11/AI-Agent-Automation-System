@@ -1,6 +1,6 @@
-# Enterprise Grounded RAG Tech-Support AI Agent
+# Grounded RAG Agent
 
-![CI](https://github.com/asuser11/enterprise-grounded-rag-support-agent/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/asuser11/Grounded-RAG-Agent/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Gemini API](https://img.shields.io/badge/Google-GenAI%20SDK-4285F4?logo=google&logoColor=white)
 
@@ -40,8 +40,8 @@ flowchart LR
 ## Quick Start
 
 ```bash
-git clone https://github.com/asuser11/enterprise-grounded-rag-support-agent.git
-cd enterprise-grounded-rag-support-agent
+git clone https://github.com/asuser11/Grounded-RAG-Agent.git
+cd Grounded-RAG-Agent
 python -m venv venv
 # Windows: venv\Scripts\activate
 # Linux/macOS: source venv/bin/activate
@@ -75,7 +75,7 @@ python eval_tests.py
 
 ## Project Layout
 ```text
-enterprise-grounded-rag-support-agent/
+Grounded-RAG-Agent/
 ├── agent.py                  # Explicit agent loop, guardrails & structured output
 ├── rag_engine.py             # Chunking, SHA-256 embedding cache, cosine retrieval
 ├── tools.py                  # Grounded tools & human-in-the-loop ticket drafting
