@@ -1,11 +1,11 @@
-"""Offline unit tests for RAG helpers and grounded tools (no API key required)."""
+"""Offline unit tests for pluggable RAG subsystem and grounded tools (no API key required)."""
 
 import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
 
 try:
     import numpy as np
@@ -15,20 +15,33 @@ except ImportError:
     HAS_NUMPY = False
 
 if HAS_NUMPY:
-    from rag_engine import (
+    from ai_agent_system.knowledge import (
         chunk_text,
         cosine_top_k,
         keyword_retrieve,
         normalize_vectors,
         read_supported_documents,
     )
-    from tools import bind_rag, calculate_battery_backup, draft_support_ticket, search_knowledge_base
+    from ai_agent_system.tools import (
+        analyze_structured_data,
+        bind_rag,
+        calculate_battery_backup,
+        draft_support_ticket,
+        search_knowledge_base,
+    )
 
 
 class _StubRAG:
     def retrieve(self, query: str, top_k: int = 3, min_score: float = 0.45):
         if "e04" in query.lower():
-            return [{"chunk_id": "solar_manual.txt#c0", "source": "solar_manual.txt", "score": 0.91, "text": "Error E04 Overload Fault"}]
+            return [
+                {
+                    "chunk_id": "solar_manual.txt#c0",
+                    "source": "solar_manual.txt",
+                    "score": 0.91,
+                    "text": "Error E04 Overload Fault",
+                }
+            ]
         return []
 
 
@@ -72,7 +85,7 @@ class TestOfflineRAGAndTools(unittest.TestCase):
         self.assertEqual(calculate_battery_backup(5, 500, efficiency=1.5)["status"], "error")
 
     def test_search_knowledge_base_tool(self):
-        bind_rag(None)  # type: ignore[arg-type]
+        bind_rag(None)
         self.assertEqual(search_knowledge_base("E04")["status"], "error")
         bind_rag(_StubRAG(), min_score=0.45)  # type: ignore[arg-type]
         self.assertEqual(search_knowledge_base("   ")["status"], "error")
@@ -86,6 +99,17 @@ class TestOfflineRAGAndTools(unittest.TestCase):
         self.assertTrue(ticket["requires_human_approval"])
         self.assertEqual(ticket["error_code"], "E04")
         self.assertEqual(ticket["assigned_queue"], "Hardware-Safety")
+
+    def test_analyze_structured_data_csv_and_json(self):
+        csv_res = analyze_structured_data("id,name,score\n1,A,95\n2,B,\n", fmt="csv")
+        self.assertEqual(csv_res["status"], "ok")
+        self.assertEqual(csv_res["rows"], 2)
+        self.assertEqual(csv_res["missing_cells"], 1)
+
+        json_res = analyze_structured_data('[{"a": 1, "b": 2}, {"a": 3}]', fmt="json")
+        self.assertEqual(json_res["status"], "ok")
+        self.assertEqual(json_res["rows"], 2)
+        self.assertEqual(json_res["columns"], ["a", "b"])
 
 
 if __name__ == "__main__":

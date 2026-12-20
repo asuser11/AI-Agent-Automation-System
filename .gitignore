@@ -6,6 +6,10 @@ __pycache__/
 venv/
 .venv/
 .rag_cache/
+blueprints/*.json
 test_results.json
 support_tickets.jsonl
+*.egg-info/
+dist/
+build/
 .DS_Store

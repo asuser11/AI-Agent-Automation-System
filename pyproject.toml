@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-agent-automation-system"
+version = "2.0.0"
+description = "Meta-agent orchestrator that dynamically creates, validates, and executes least-privilege specialist AI agents with pluggable RAG and guardrails."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Aman Sharma", email = "amanmail999@gmail.com" }]
+dependencies = [
+  "google-genai>=1.0.0",
+  "numpy>=1.26.0",
+  "pypdf>=4.0.0",
+  "python-dotenv>=1.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
